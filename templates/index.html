@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Performance Evaluation - Home</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif;}
+    body{
+      background:linear-gradient(135deg,#c77dff,#ffb3ff,#fbc2eb);
+      min-height:100vh;display:flex;justify-content:center;align-items:center;padding:40px;color:#4a004e;
+    }
+    .container{
+      background:rgba(255,255,255,0.4);backdrop-filter:blur(18px);border-radius:20px;
+      padding:40px 50px;width:100%;max-width:700px;box-shadow:0 8px 25px rgba(160,50,255,0.2);
+      text-align:center;
+    }
+    h1{font-size:28px;color:#5a008a;margin-bottom:10px;}
+    p{font-size:16px;margin-bottom:25px;}
+    .nav{display:flex;justify-content:center;gap:15px;margin-bottom:25px;flex-wrap:wrap;}
+    .nav a{
+      color:#fff;background:linear-gradient(135deg,#d38eff,#f9a8ff);padding:10px 15px;border-radius:8px;
+      text-decoration:none;transition:0.3s;font-weight:600;box-shadow:0 3px 10px rgba(200,0,255,0.3);
+    }
+    .nav a:hover{background:linear-gradient(135deg,#ba68c8,#ff80ab);transform:translateY(-2px);}
+    .btn{
+      background:linear-gradient(135deg,#d38eff,#ff9ff3);border:none;color:white;
+      padding:12px 18px;border-radius:10px;font-weight:600;cursor:pointer;transition:0.3s;
+      box-shadow:0 4px 15px rgba(220,0,255,0.3);
+    }
+    .btn:hover{background:linear-gradient(135deg,#ba68c8,#ff80ab);transform:translateY(-2px);}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <a href="/">Home</a>
+      <a href="/add_employee">Add Employee</a>
+      <a href="/evaluate">Evaluate</a>
+      <a href="/report">Reports</a>
+    </div>
+
+    <h1>AI-Assisted Employee Performance Evaluation</h1>
+    <p>Welcome! This system uses AI to analyze employee data and predict performance scores for smarter HR decisions.</p>
+    <a href="/add_employee" class="btn">Start Evaluation</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluate Employee</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif;}
+    body{
+      background:linear-gradient(135deg,#c77dff,#ffb3ff,#fbc2eb);
+      min-height:100vh;display:flex;justify-content:center;align-items:center;padding:40px;color:#4a004e;
+    }
+    .container{
+      background:rgba(255,255,255,0.4);backdrop-filter:blur(18px);border-radius:20px;
+      padding:40px 50px;width:100%;max-width:700px;box-shadow:0 8px 25px rgba(160,50,255,0.2);
+    }
+    h2{text-align:center;margin-bottom:25px;color:#5a008a;font-weight:700;}
+    .nav{display:flex;justify-content:center;gap:15px;margin-bottom:25px;}
+    .nav a{
+      color:#fff;background:linear-gradient(135deg,#d38eff,#f9a8ff);padding:10px 15px;border-radius:8px;
+      text-decoration:none;transition:0.3s;font-weight:600;box-shadow:0 3px 10px rgba(200,0,255,0.3);
+    }
+    .nav a:hover{background:linear-gradient(135deg,#ba68c8,#ff80ab);transform:translateY(-2px);}
+    form{display:flex;flex-direction:column;gap:15px;}
+    label{font-weight:600;color:#4a004e;}
+    input,select{
+      width:100%;padding:10px 15px;border-radius:10px;border:1px solid rgba(0,0,0,0.1);
+      background:rgba(255,255,255,0.7);color:#4a004e;font-size:15px;transition:0.3s;
+    }
+    input:focus,select:focus{outline:none;background:rgba(255,255,255,0.9);border-color:#d38eff;}
+    button{
+      background:linear-gradient(135deg,#d38eff,#ff9ff3);border:none;color:white;
+      padding:12px 18px;border-radius:10px;font-weight:600;cursor:pointer;transition:0.3s;
+      margin-top:10px;box-shadow:0 4px 15px rgba(220,0,255,0.3);
+    }
+    button:hover{background:linear-gradient(135deg,#ba68c8,#ff80ab);transform:translateY(-2px);}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <a href="/">Home</a>
+      <a href="/add_employee">Add Employee</a>
+      <a href="/evaluate">Evaluate</a>
+      <a href="/report">Reports</a>
+    </div>
+
+    <h2>Evaluate Employee</h2>
+    <form method="POST">
+      <label for="employee_id">Select Employee:</label>
+      <select name="employee_id" id="employee_id" required>
+        <option value="" disabled selected>Select Employee</option>
+        {% for emp in employees %}
+        <option value="{{ emp[0] }}">{{ emp[1] }} - {{ emp[2] }}</option>
+        {% endfor %}
+      </select>
+
+      <label>New Task Efficiency (1-10):</label>
+      <input type="number" name="task_efficiency" min="1" max="10" required>
+
+      <label>New Teamwork (1-10):</label>
+      <input type="number" name="teamwork" min="1" max="10" required>
+
+      <label>New Project Quality (1-10):</label>
+      <input type="number" name="project_quality" min="1" max="10" required>
+
+      <button type="submit">Update & Re-evaluate</button>
+    </form>
+  </div>
+</body>
+</html>

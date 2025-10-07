@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Performance Report</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+      body {
+        background: linear-gradient(135deg, #c77dff, #ffb3ff, #fbc2eb);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px;
+        color: #4a004e;
+      }
+      .container {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(18px);
+        border-radius: 20px;
+        padding: 40px 50px;
+        width: 100%;
+        max-width: 900px;
+        box-shadow: 0 8px 25px rgba(160, 50, 255, 0.2);
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #5a008a;
+        font-weight: 700;
+      }
+      .nav {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+      }
+      .nav a {
+        color: #fff;
+        background: linear-gradient(135deg, #d38eff, #f9a8ff);
+        padding: 10px 15px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: 0.3s;
+        font-weight: 600;
+        box-shadow: 0 3px 10px rgba(200, 0, 255, 0.3);
+      }
+      .nav a:hover {
+        background: linear-gradient(135deg, #ba68c8, #ff80ab);
+        transform: translateY(-2px);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      th,
+      td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        background: rgba(255, 255, 255, 0.6);
+      }
+      th {
+        background: rgba(210, 150, 255, 0.5);
+        text-transform: uppercase;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+        color: #4a004e;
+      }
+      tr:hover td {
+        background: rgba(255, 255, 255, 0.85);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="nav">
+        <a href="/">Home</a>
+        <a href="/add_employee">Add Employee</a>
+        <a href="/evaluate">Evaluate</a>
+        <a href="/report">Reports</a>
+      </div>
+
+      <h2>Employee Performance Report</h2>
+      <table>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Department</th>
+          <th>Attendance</th>
+          <th>Efficiency</th>
+          <th>Teamwork</th>
+          <th>Initiative</th>
+          <th>Quality</th>
+          <th>Score</th>
+        </tr>
+        {% for emp in employees %}
+        <tr>
+          <td>{{ emp.id }}</td>
+          <td>{{ emp.name }}</td>
+          <td>{{ emp.department }}</td>
+          <td>{{ emp.attendance }}</td>
+          <td>{{ emp.task_efficiency }}</td>
+          <td>{{ emp.teamwork }}</td>
+          <td>{{ emp.initiative }}</td>
+          <td>{{ emp.project_quality }}</td>
+          <td><b>{{ "%.2f"|format(emp.predicted_score) }}</b></td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </body>
+</html>
